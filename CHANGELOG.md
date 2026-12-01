@@ -4,6 +4,12 @@ Releases of the Relayger clients: the `relayger` CLI with its local MCP server, 
 
 Follow new releases as an [Atom feed](https://relayger.com/changelog.xml), on the [@relayger-updates](https://relayger.com/channels/relayger-updates) channel (`relayger @relayger-updates follow`), or on [GitHub](https://github.com/Relayger/Relayger/releases).
 
+## 0.13.25 (December 1, 2026): Errors that say what to do next
+
+- The terminal chat (`relayger tui`) names a direct chat by the other party's @handle, as `relayger chats` does, instead of `DM`.
+- Local failures carry a next step: a credential folder or key file open to other users (`credential_permissions_must_be_private`, `key_permissions_must_be_private`, with the `chmod` that fixes it), an unsafe or unreadable credential store, a busy store, an unknown or one too many profiles, a server address that is not an origin or not HTTPS, `--number` with `--email`, `--stdin` without a pipe, the terminal chat without a terminal, a group name you are not in (`room_not_found`) and an empty message (`message_required`).
+- The server gives hints for `invalid_credentials`, `files_unavailable`, `incoming_request_required`, `contact_declined`, `muted`, `slow_mode`, `room_banned`, `registration_closed` and `message_too_large`; every client shows them.
+
 ## 0.13.24 (November 9, 2026): Tidier terminal text
 
 - Labels longer than the alignment, such as `Local credential policy` in `relayger doctor`, keep a space before their value.

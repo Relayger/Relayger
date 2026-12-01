@@ -23,8 +23,8 @@
 & {
   $ErrorActionPreference = 'Stop'
   $ProgressPreference = 'SilentlyContinue'
-  $defaultVersion = '0.13.24'
-  $defaultSha256 = '39d62ee5ef915868b5c308c0e058ff2ce78c7b031af66e4ba1f8507d7c0a032d'
+  $defaultVersion = '0.13.25'
+  $defaultSha256 = '8e276b53ea23769506f1035efdd15a92bda296425c802dc721efa3c33ed4f4b6'
   $repository = 'https://github.com/Relayger/Relayger'
   $mirror = 'https://relayger.com/downloads'
 
