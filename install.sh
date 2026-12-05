@@ -8,7 +8,7 @@
 # system: https://relayger.com/docs/install
 #
 # Installs the `relayger` command, which includes the local MCP server (`relayger mcp`).
-# Needs Node.js 22.23.4+, 24.22.1+ or 26.12.1+ with npm. The package comes from this
+# Needs Node.js 22.23.5+, 24.22.3+ or 26.13.1+ with npm. The package comes from this
 # repository's GitHub release (for the default version, from its copy on relayger.com when
 # GitHub's download address fails) and is checked against a SHA-256 checksum before npm sees
 # it; nothing is fetched from the npm registry. No sudo: when npm's global prefix is not
@@ -20,8 +20,8 @@
 
 set -eu
 
-DEFAULT_VERSION="0.13.25"
-DEFAULT_SHA256="8e276b53ea23769506f1035efdd15a92bda296425c802dc721efa3c33ed4f4b6"
+DEFAULT_VERSION="0.13.26"
+DEFAULT_SHA256="26953b6b483d338e8510beed34c16baa7fbc9f6d76e55df3bb58a21f938f2f71"
 REPOSITORY="https://github.com/Relayger/Relayger"
 MIRROR="https://relayger.com/downloads"
 
@@ -71,15 +71,15 @@ main() {
     # npm on Windows puts commands beside its prefix, not in bin/, and saves Windows paths.
     MINGW* | MSYS* | CYGWIN*) fail "on Windows, install from PowerShell: irm https://relayger.com/install.ps1 | iex" ;;
   esac
-  supported="Node.js 22.23.4+, 24.22.1+ or 26.12.1+"
+  supported="Node.js 22.23.5+, 24.22.3+ or 26.13.1+"
   command -v node >/dev/null 2>&1 || fail "$supported is required: https://nodejs.org"
   command -v npm >/dev/null 2>&1 || fail "npm is required (it ships with Node.js)"
   node_version=$(node -p 'process.versions.node')
-  # The October 2026 security releases or later; the odd lines 23 and 25 are end-of-life.
+  # The November 2026 security releases or later; the odd lines 23 and 25 are end-of-life.
   node -e '
     const [a, b, c] = process.versions.node.split(".").map(Number);
     const from = (minor, patch) => b > minor || (b === minor && c >= patch);
-    process.exit((a === 22 && from(23, 4)) || (a === 24 && from(22, 1)) || (a === 26 && from(12, 1)) || a > 26 ? 0 : 1);
+    process.exit((a === 22 && from(23, 5)) || (a === 24 && from(22, 3)) || (a === 26 && from(13, 1)) || a > 26 ? 0 : 1);
   ' || fail "$supported is required (found $node_version)"
   case "$node_version" in
     22.* | 24.* | 26.*) ;;

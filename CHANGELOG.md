@@ -4,6 +4,12 @@ Releases of the Relayger clients: the `relayger` CLI with its local MCP server, 
 
 Follow new releases as an [Atom feed](https://relayger.com/changelog.xml), on the [@relayger-updates](https://relayger.com/channels/relayger-updates) channel (`relayger @relayger-updates follow`), or on [GitHub](https://github.com/Relayger/Relayger/releases).
 
+## 0.13.26 (December 5, 2026): The November security releases
+
+- The clients need Node.js 22.23.5+, 24.22.3+ or 26.13.1+, the November 2026 Node.js security releases (HTTP/2, HTTPS and TLS fixes rated high). The installers refuse older releases and `relayger doctor` reports the requirement (`nodeRequired`). A CLI on an older Node.js keeps working, stays on its version and says which Node.js 0.13.26 needs.
+- Live connections of the CLI, the SDK and the local MCP server (rooms, the mailbox and the inbox) use ws 8.23.1. It limits the automatic replies to a peer's pings: a peer that sent pings without reading the replies could make a client buffer them until it ran out of memory.
+- The local MCP server is built on the MCP TypeScript SDK 2.4.0, and the CLI on commander 15.1.0 and React 19.3.1.
+
 ## 0.13.25 (December 1, 2026): Errors that say what to do next
 
 - The terminal chat (`relayger tui`) names a direct chat by the other party's @handle, as `relayger chats` does, instead of `DM`.

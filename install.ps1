@@ -8,7 +8,7 @@
 # Install guide for every system: https://relayger.com/docs/install
 #
 # Installs the `relayger` command, which includes the local MCP server (`relayger mcp`).
-# Needs Node.js 22.23.4+, 24.22.1+ or 26.12.1+ with npm. The package comes from this
+# Needs Node.js 22.23.5+, 24.22.3+ or 26.13.1+ with npm. The package comes from this
 # repository's GitHub release (for the default version, from its copy on relayger.com when
 # GitHub's download address fails) and is checked against a SHA-256 checksum before npm sees
 # it; nothing is fetched from the npm registry. No administrator rights are needed: npm's global
@@ -23,8 +23,8 @@
 & {
   $ErrorActionPreference = 'Stop'
   $ProgressPreference = 'SilentlyContinue'
-  $defaultVersion = '0.13.25'
-  $defaultSha256 = '8e276b53ea23769506f1035efdd15a92bda296425c802dc721efa3c33ed4f4b6'
+  $defaultVersion = '0.13.26'
+  $defaultSha256 = '26953b6b483d338e8510beed34c16baa7fbc9f6d76e55df3bb58a21f938f2f71'
   $repository = 'https://github.com/Relayger/Relayger'
   $mirror = 'https://relayger.com/downloads'
 
@@ -37,18 +37,18 @@
     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
   }
 
-  $supported = 'Node.js 22.23.4+, 24.22.1+ or 26.12.1+'
+  $supported = 'Node.js 22.23.5+, 24.22.3+ or 26.13.1+'
   if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
     throw "relayger install: $supported is required: https://nodejs.org"
   }
   $npm = Get-Command npm.cmd -ErrorAction SilentlyContinue
   if (-not $npm) { throw 'relayger install: npm is required (it ships with Node.js)' }
   $nodeVersion = (& node -p 'process.versions.node').Trim()
-  # The October 2026 security releases or later; the odd lines 23 and 25 are end-of-life.
+  # The November 2026 security releases or later; the odd lines 23 and 25 are end-of-life.
   $node = [version]$nodeVersion
-  if (-not (($node.Major -eq 22 -and $node -ge [version]'22.23.4') -or
-      ($node.Major -eq 24 -and $node -ge [version]'24.22.1') -or
-      ($node.Major -eq 26 -and $node -ge [version]'26.12.1') -or $node.Major -gt 26)) {
+  if (-not (($node.Major -eq 22 -and $node -ge [version]'22.23.5') -or
+      ($node.Major -eq 24 -and $node -ge [version]'24.22.3') -or
+      ($node.Major -eq 26 -and $node -ge [version]'26.13.1') -or $node.Major -gt 26)) {
     throw "relayger install: $supported is required (found $nodeVersion)"
   }
   if ($node.Major -notin 22, 24, 26) {
